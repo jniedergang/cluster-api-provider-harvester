@@ -13,6 +13,10 @@ All notable changes to this project are documented in this file.
   operators of a shared management cluster use too, and an upgrade left the
   v0.10.1 objects behind. The prefix is restored and the objects keep their
   v0.10.1 names.
+- **`VMRunning` condition never set**: the HarvesterMachine condition was
+  declared but never posted, so nothing told why a machine was not ready. It
+  now follows the VM state: false with that state in its message (`Stopped`,
+  `ErrorUnschedulable`, `Starting`), true while the VM runs.
 - **Stopped VM reported ready (regression since v0.10.1)**: when the VM of a
   ready machine was stopped, from the Harvester UI or by Harvester when the
   namespace resource quota is exceeded, the machine kept `ready: true`. v0.10.1
