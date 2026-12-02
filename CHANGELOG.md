@@ -120,6 +120,13 @@ All notable changes to this project are documented in this file.
   A cluster that still runs the RKE2 embedded cloud controller can get such a
   node, which `NodeProviderIDMatches` now reports instead of waiting silently.
 
+### Changed
+
+- **Quieter controller logs**: the start of each HarvesterMachine and
+  HarvesterCluster reconcile is logged at debug level (verbosity 1) once the
+  object is read, instead of at info level before reading it. Errors keep
+  their own log lines.
+
 ## [v0.10.1] - 2026-07-28
 
 ### Fixed
